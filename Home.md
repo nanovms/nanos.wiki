@@ -6,18 +6,21 @@ debugging methods:
    - printfs
      32, 64, and process environments support rprintf, which doesn't attempt to
      hew very closely to the standard printf, but does support % formats and varargs,
-     and allows modules to register their own single character formatters
+     and allows modules to register their own single character formatters. '%v' is
+     interesting in that its supposed to print any value which is dynamically tagged
+     (i.e. tuples and their associated types). '%p' prints a pointer of the native type.
 
    - fault reports. if you get past initializing the interrupt system, a fault should
      dump the current register file and the tail of the stack
 
-   - gdb stub. if you get up into user space, you can enable the remote gdb stub 
+   - gdb stub. if you get up into user space, you can enable the remote gdb stub. instructions
+     should be added here. 
 
    - set breakpoints and watch points directly. x86_64/breakpoint.c can be called
      directly from C to generate a trap when an instruction is fetched, a read,
      or write is performed.  
      
-    qemu based debugging:
+    - qemu based debugging
       - '-d int -D foo' will generate a report all of interrupts into the file 'foo'.
          the format of the register file gives you a good hint what mode the processor
          is in. this report isn't generated when kvm is enabled

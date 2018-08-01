@@ -12,6 +12,10 @@ debugging methods:
      dump the current register file and the tail of the stack
 
    - gdb stub. if you get up into user space, you can enable the remote gdb stub 
+
+   - set breakpoints and watch points directly. x86_64/breakpoint.c can be called
+     directly from C to generate a trap when an instruction is fetched, a read,
+     or write is performed.  
      
     qemu based debugging:
       - '-d int -D foo' will generate a report all of interrupts into the file 'foo'.

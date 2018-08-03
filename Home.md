@@ -16,12 +16,17 @@ debugging methods:
    - gdb stub. if you get up into user space, you can enable the remote gdb stub. 
      - to run gdb on a non-recoverable fault, add fault:t to the top level of the
        manifest
+
      - on a fault, after the stack dump, you should see 'starting gdb'
+
      - the network stack should have come up and you should see 'assigned 192.168.42.48' (or whatever)
+
      - if both of those things are true, enter gdb, type 'target remote 192.168.42.48:1234'
-     - to load the kernel symbols, use 'symbol-file stage3/stage3'. need to look into pushing
-       elf from the target (I remember that at some point), and looking into the protocol
-       it uses to determine the load address of dynamic libraries and the process.
+
+     - to load the kernel symbols, use 'symbol-file stage3/stage3'. you can also do
+       something like 'add-symbol-file /lib64/ld-linux-x86-64.so.2 0x0500000000' if you
+       know where a library has been loaded.
+
      - bt, stepi, breakpoints and such should work
 
    - set breakpoints and watch points directly. x86_64/breakpoint.c can be called

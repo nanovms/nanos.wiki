@@ -13,8 +13,16 @@ debugging methods:
    - fault reports. if you get past initializing the interrupt system, a fault should
      dump the current register file and the tail of the stack
 
-   - gdb stub. if you get up into user space, you can enable the remote gdb stub. instructions
-     should be added here. 
+   - gdb stub. if you get up into user space, you can enable the remote gdb stub. 
+     - to run gdb on a non-recoverable fault, add fault:t to the top level of the
+       manifest
+     - on a fault, after the stack dump, you should see 'starting gdb'
+     - the network stack should have come up and you should see 'assigned 192.168.42.48' (or whatever)
+     - if both of those things are true, enter gdb, type 'target remote 192.168.42.48:1234'
+     - to load the kernel symbols, use 'symbol-file stage3/stage3'. need to look into pushing
+       elf from the target (I remember that at some point), and looking into the protocol
+       it uses to determine the load address of dynamic libraries and the process.
+     - bt, stepi, breakpoints and such should work
 
    - set breakpoints and watch points directly. x86_64/breakpoint.c can be called
      directly from C to generate a trap when an instruction is fetched, a read,

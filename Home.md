@@ -1,7 +1,7 @@
 hi. i'm going to keep notes here and hopefully if necessary this wiki will let me cut them 
 out into later 
-[debugging]
-[networking setup]
+[[debugging]]
+[[networking setup]]
 
 debugging methods:
 

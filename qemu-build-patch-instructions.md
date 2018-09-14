@@ -9,4 +9,5 @@ __2.5 is known to work__
 if you patch it to run against the glibc (as of this writing which is 2.28)
 
 https://patchwork.openembedded.org/patch/137497/
+
 https://gerrithub.io/c/spdk/qemu/+/385308

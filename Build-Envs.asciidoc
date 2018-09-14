@@ -17,7 +17,6 @@ qemu: 2.5
 
 [https://github.com/deferpanic/uniboot/wiki/qemu-build-patch-instructions](build instructions for qemu 2.5 on arch)
 
-```
 
 __Build Envs Known Not to Work Yet:__
 

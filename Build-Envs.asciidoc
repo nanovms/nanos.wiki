@@ -6,7 +6,7 @@ gcc version 6.3.0 20170516 (Debian 6.3.0-18+deb9u1)
 glibc 2.24-11+deb9u3 
 go version go1.7.4 linux/amd64
 NASM version 2.12.01
-QEMU emulator version 2.8.1(Debian 1:2.8+dfsg-6+deb9u4)
+qemu 2.5 from https://github.com/qemu/qemu.git, tag v2.5.0
 ```
 
 (arch) w/older qemu

@@ -34,5 +34,3 @@ qemu: 2.12.1
 ```
 golang: 1.7.4
 ```
-
-go version go1.7.4 linux/amd64 (Debian) - 

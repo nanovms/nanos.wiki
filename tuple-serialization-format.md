@@ -79,6 +79,7 @@ which implies that headers with lengths under 32 can be encoded in a single byte
 
 ## buffers
    (buffer(0), immedate(1), length of the string)
+     or
    (buffer(0), reference(0), length of the string)
     
 ## numbers

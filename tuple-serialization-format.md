@@ -1,7 +1,8 @@
 # tuples
 
 tuples represent metadata in uniboot. a tuple is a map from utf8 strings (buffers) to a union type
-of 
+containing tuples and buffers. tuples are almost exactly like JSON objects except there is no
+representation for number, and tuples are allowed to contain cycle references.
 
 in the runtime, each tuple value is associated with a dynamic runtime type (not entirely
 true, buffer values aren't tagged, which we should fix)
@@ -12,8 +13,13 @@ tuple serialization is used to append data into the filesystem log, and eventual
 a distributed monitoring and control protocol.
 
 ## variable length integers
+
+for internal values, the tuple serialization uses an integer encoding where each chunk (nominally a byte)  
+of the value contains an additional bit (in the most significant position), which indicates whether
  
 ## headers
+
+a header 
 
 | 7  | 6 | 5  | 4 | 3  | 2 | 1  | 0 |
 | -- | -- | -- | -- | -- | -- | -- | -- | 
@@ -22,6 +28,27 @@ a distributed monitoring and control protocol.
 | 7  | 6 | 5  | 4 | 3  | 2 | 1  | 0 |
 | -- | -- | -- | -- | -- | -- | -- | -- | 
 | length continuation | len6 | len5 | len4 | len3 |len2 |len1 |len0 |
+
+## references
+  if the header reference bit is set, then the header refers to an object
+which has already been seen.references :
+
+    o provide a first level compression, so that things like keys aren't
+      repeated 
+
+    o allow mutations to existing tuples within a stream to be represented.
+
+    o allow representation of cyclic tuple graphs
+  both the encoder and the decoder keep a dictionary of mappings between
+  stream indices and runtime objects. on the sender side this is from objects
+  to indices, and on the receiver side for in
+   
+
+   
+  there is an open issue as to whether it would be helpful to maintain multiple sets 
+of dictionary indices based on the type. this would result in a slightly more compact
+representation and provide some internal consistency checking. sets could be just
+tuples and buffers, but keys could also be maintained disjointly.
 
 ## tuples 
   the serialization for tuples is:

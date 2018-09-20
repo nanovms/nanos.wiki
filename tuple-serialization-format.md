@@ -42,6 +42,7 @@ followed by zero or more:
 | -- | -- | -- | -- | -- | -- | -- | -- | 
 | length continuation | len6 | len5 | len4 | len3 |len2 |len1 |len0 |
 
+which implies that headers with lengths under 32 can be encoded in a single byte
 ## references
   if the header reference bit is set, then the header refers to an object which has already been seen. references :
 

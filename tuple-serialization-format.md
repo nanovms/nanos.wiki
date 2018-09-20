@@ -6,9 +6,11 @@ in the runtime, each tuple value is associated with a dynamic runtime type (not 
 
 keys which do not exist in a given tuple are assigned a default value of the zero-length buffer
 
+tuples are currently used for filesystem metadata, and stage3 kernel configuration. work is outstanding to integrate heap usage statistics. anticipated future uses are for general remote monitoring and management, distributed storage and transactional storage.
+
 # serialization
 
-tuple serialization is used to append data into the filesystem log, and eventually as a distributed monitoring and control protocol. the serialization is tied to the notion of an ordered stream to allow for inter-object references. current examples include the filesystem transaction log and remote tcp connections.
+tuple serialization is used to append data into the filesystem log, and eventually as a distributed monitoring and control protocol. the serialization is tied to the notion of an ordered stream to allow for inter-object references. current examples include the filesystem transaction log and remote tcp connections. 
 
 the current reference for the tuple serialization format is in uniboot/runtime/tuple.c
 

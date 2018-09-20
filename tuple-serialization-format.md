@@ -58,13 +58,16 @@ followed by zero or more:
 
   it may also be fruitful to waste another bit to exclude an immediate value from being tracked as a reference in some usages.
 
-## tuples 
-  the serialization for tuples is:
-    (tuple(1), immediate(1), number of values) 
-    (tuple(1), reference(0), number of values) 
-   for each value a key name (a buffer, immediate or reference), a value 
-   which is either a tuple or a buffer.
+## tuple encoding
+  the serialization for tuples is a header:
 
+    (tuple(1), immediate(1), number of values V) 
+      or
+    (tuple(1), reference(0), number of values V) 
+
+   for each value in V the streams contains a key name (a buffer, immediate or reference), 
+   and a value which is either a tuple or a buffer.
+  
    deletion of a key is accomplished by setting the key to the empty buffer
 
 ## buffers

@@ -17,10 +17,10 @@ the current reference for the tuple serialization format is in uniboot/runtime/t
 for internal values, the tuple serialization uses an integer encoding where each chunk (nominally a byte)of the value contains an additional bit (in the most significant position), which indicates whether there are additional chunks of bits to be included in the value.
 
 for each chunk of size N, the implementation:
-  o shifts the current value left by (N-1)
-  o ors the lowermost N-1 bits into the result.
-  o decodes the next chunk of the highest bit (N) is a 1
-  o returns the value otherwise
+  - shifts the current value left by (N-1)
+  - ors the lowermost N-1 bits into the result.
+  - decodes the next chunk of the highest bit (N) is a 1
+  - returns the value otherwise
 
 its an entirely arbitrary choice as to whether the first chunk encodes the most or least significant bits, currently we choose most.
 

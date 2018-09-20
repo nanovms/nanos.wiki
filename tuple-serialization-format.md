@@ -70,7 +70,7 @@ which implies that headers with lengths under 32 can be encoded in a single byte
 
     (tuple(1), immediate(1), number of values V) 
       or
-    (tuple(1), reference(0), number of values V) 
+    (tuple(1), reference(0), dictionary_index) : number of values V : [values]
 
    for each value in V the streams contains a key name (a buffer, immediate or reference), 
    and a value which is either a tuple or a buffer.
@@ -78,9 +78,12 @@ which implies that headers with lengths under 32 can be encoded in a single byte
    deletion of a key is accomplished by setting the key to the empty buffer
 
 ## buffers
-   (buffer(0), immedate(1), length of the string)
+buffer headers are either:
+
+   (buffer(0), immedate(1), length of the string) : string bytes
      or
-   (buffer(0), reference(0), length of the string)
+   (buffer(0), reference(0), dictionary index1)
+
     
 ## numbers
    numbers are currently encoded and decoded as base 10 utf8 strings. it may be more 

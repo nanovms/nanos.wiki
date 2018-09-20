@@ -24,6 +24,10 @@ for each chunk of size N, the implementation:
 
 its an entirely arbitrary choice as to whether the first chunk encodes the most or least significant bits, currently we choose most.
 
+for example:
+  - 5 is encoded as 00001001
+  - 129 is encoded as 10000001 00001001
+
 ## headers
 
 each value in the tuple serialization is started by a common header value. the header contains 3 fields:

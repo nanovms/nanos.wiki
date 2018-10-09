@@ -16,7 +16,7 @@ gcc: 8.20
 qemu: 2.5
 ```
 
-[https://github.com/deferpanic/uniboot/wiki/qemu-build-patch-instructions]build instructions for qemu 2.5 on arch
+[https://github.com/deferpanic/uniboot/wiki/qemu-build-patch-instructions](build instructions for qemu 2.5 on arch)
 
 *Build Envs Known Not to Work Yet:*
 

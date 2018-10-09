@@ -20,12 +20,6 @@ qemu: 2.5
 
 *Build Envs Known Not to Work Yet:*
 
-(arch) w/older qemu && newer glibc
-```
-glibc: 2.31.1
-gcc: 8.20
-qemu: 2.5
-```
 
 (arch)
 

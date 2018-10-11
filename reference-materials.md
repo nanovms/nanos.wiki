@@ -8,6 +8,8 @@
 
 # Non-authoritative sources (caveat emptor)
 
+[OSDev wiki](http://wiki.osdev.org/)
+
 [x86 and amd64 instruction reference](http://www.felixcloutier.com/x86/index.html)
 
 [Searchable Linux Syscall Table for x86 and x86_64](https://filippo.io/linux-syscall-table/)

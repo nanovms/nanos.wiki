@@ -5,3 +5,7 @@ trying to stash some helpful hints here
 [[networking setup]]
 
 [[Build-Envs]]
+
+[[Supported System Calls]]
+
+[[Architecture]]

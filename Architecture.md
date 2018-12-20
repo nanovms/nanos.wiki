@@ -4,6 +4,11 @@ It describes where we are at now and where we'd like to be.
 
 (Note from Will: I'm collecting various snippets of e-mails and notes about various parts of the kernel and programming patterns / coding style used along the way. This will be a jumbled mess until ironed out into either documentation or whitepaper format. And much of this will be in flux, anyway, but it should help one get up and going without having to repeat things on the list, IRC, issues or PR...)
 
+# Single Process System
+
+We don't ever plan on supporting fork() and execve() and their cousins. Nanos is by nature a single process system. It should be able to utilize multiple threads but it should be under the constraint that it's only intended to run one 'program'. So there's never a case where you'd fork a new process and exec a new one. This design paradigm descends from RTOS's and other microkernels.
+
+
 # System calls and thread blocking
 
 e-mail from original author:

@@ -4,7 +4,7 @@
 GNU Make 4.1
 gcc version 6.3.0 20170516 (Debian 6.3.0-18+deb9u1)
 glibc 2.24-11+deb9u3 
-golang 1.10
+golang 1.11.1
 NASM version 2.12.01
 qemu 2.5 from https://github.com/qemu/qemu.git, tag v2.5.0
 ```

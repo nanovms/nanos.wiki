@@ -16,6 +16,7 @@ apt-get install vim ssh nasm gcc
 apt-get install libc6-dev-i386
 apt-get install gcc-multilib g++-multilib
 apt-get install ca-certificates
+apt-get clean
 
 and a little script to jump in and out of chroot:
 

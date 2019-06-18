@@ -1,12 +1,12 @@
-###AWS:###
+###AWS:
 
 * disk: pio
 * networking:
 
-###Google Cloud:###
+###Google Cloud:
 * disk:
 * networking:
 
-###KVM:###
+###KVM:
 * disk:
 * networking:

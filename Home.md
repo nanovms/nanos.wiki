@@ -1,6 +1,6 @@
 trying to stash some helpful hints here
 
-[[Platform-Support]
+[[Platform-Support]]
 
 [[debugging]]
 

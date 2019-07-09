@@ -1,5 +1,7 @@
 networking setup -
 
+**Do NOT use any of this if you aren't planning on hacking nanos proper. Please use https://github.com/nanovms/ops instead.**
+
   this is also quite sad, and took me alot more time than it should of. there are a variety of setup things
   and an unhelpful script that gets run. my preferred setup is to bridge the external network to the guest,
   so that it can run dhcp and appears as another local network device. there are other options. to do the

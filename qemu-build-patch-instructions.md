@@ -1,5 +1,3 @@
-on arch (and other platforms) with newer qemu versions you'll probably run into https://github.com/deferpanic/uniboot/issues/27
-
 building 2.10:
 https://github.com/Cisco-Talos/pyrebox/issues/49
 (I don't know if we support this right now)

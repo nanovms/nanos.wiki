@@ -182,6 +182,18 @@ Program received signal SIGINT, Interrupt.
   3 waiting  runtime.gopark
   4 waiting  runtime.gopark
   5 waiting  runtime.gopark
+(gdb) goroutine 1 bt
+#0  runtime.gopark (unlockf=<optimized out>, lock=0x70c8054178, reason=13 '\r', traceEv=23 '\027', traceskip=3)
+    at /usr/local/go-1.12.7/src/runtime/proc.go:302
+#1  0x00000000004074fa in runtime.goparkunlock (lock=<optimized out>, reason=<optimized out>, traceEv=<optimized out>, 
+    traceskip=<optimized out>) at /usr/local/go-1.12.7/src/runtime/proc.go:307
+#2  runtime.chanrecv (c=0x70c8054120, ep=0x0, block=true, selected=<optimized out>, received=<optimized out>)
+    at /usr/local/go-1.12.7/src/runtime/chan.go:524
+#3  0x00000000004071fb in runtime.chanrecv1 (c=0x70c8054120, elem=0x0) at /usr/local/go-1.12.7/src/runtime/chan.go:406
+#4  0x000000000065a130 in main.main () at /share/src/nanovms/signals2/test/runtime/webg.go:103
+#5  0x000000000042e83c in runtime.main () at /usr/local/go-1.12.7/src/runtime/proc.go:200
+#6  0x0000000000458a21 in runtime.goexit () at /usr/local/go-1.12.7/src/runtime/asm_amd64.s:1337
+#7  0x0000000000000000 in ?? ()
 (gdb) 
 ```
 

@@ -2,6 +2,8 @@ trying to stash some helpful hints here
 
 [[Platform-Support]]
 
+[[using the qemu remote gdb interface]]
+
 [[debugging]]
 
 [[networking setup]]

@@ -2,11 +2,14 @@
 
 Note: Breakpoints are currently working only in noaccel mode.
 
-```qemu-system-x86_64 -m 2G -display none -serial stdio -drive if=none,id=hd0,format=raw,file=/share/src/nanovms/signals2/output/image/disk.raw -device virtio-scsi-pci,id=scsi0 -device scsi-hd,bus=scsi0.0,drive=hd0 -device isa-debug-exit -no-reboot  -device virtio-net,netdev=n0 -netdev user,id=n0,hostfwd=tcp::8080-:8080,hostfwd=tcp::9090-:9090,hostfwd=udp::5309-:5309 -s -S```
+```
+qemu-system-x86_64 -m 2G -display none -serial stdio -drive if=none,id=hd0,format=raw,file=/share/src/nanovms/signals2/output/image/disk.raw -device virtio-scsi-pci,id=scsi0 -device scsi-hd,bus=scsi0.0,drive=hd0 -device isa-debug-exit -no-reboot  -device virtio-net,netdev=n0 -netdev user,id=n0,hostfwd=tcp::8080-:8080,hostfwd=tcp::9090-:9090,hostfwd=udp::5309-:5309 -s -S
+```
 
 ### start gdb in root of nanos tree
 
-`$ gdb
+```
+$ gdb
 GNU gdb (Debian 7.12-6) 7.12.0.20161007-git
 Copyright (C) 2016 Free Software Foundation, Inc.
 License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
@@ -27,11 +30,13 @@ determining executable automatically.  Try using the "file" command.
 0x000000000000fff0 in ?? ()
 1: x/i $pc
 => 0xfff0:	add    %al,(%rax)
-(gdb) `
+(gdb) 
+```
 
 ### set a breakpoint, continue, backtrace, inspect registers
 
-`(gdb) b debug_syscall
+```
+(gdb) b debug_syscall
 Function "debug_syscall" not defined.
 Make breakpoint pending on future shared library load? (y or [n]) n
 (gdb) b syscall_debug
@@ -70,11 +75,13 @@ ds             0x10	16
 es             0x10	16
 fs             0x0	0
 gs             0x10	16
-(gdb) `
+(gdb) 
+```
 
 ### inspect data and set watchpoints
 
-`(gdb) b read
+```
+(gdb) b read
 Breakpoint 1 at 0x7f024a10: file /share/src/nanovms/signals2/src/unix/syscall.c, line 475.
 (gdb) c
 Continuing.
@@ -130,13 +137,15 @@ Hardware watchpoint 2: *current->frame[16]
 Old value = 0xf0013d48
 New value = 0xf0003d48
 0x000000007f0002bb in syscall_enter ()
-(gdb) `
+(gdb) 
+```
 
 ### golang support
 
 It is said that golang support in gdb is quite lacking (https://golang.org/doc/gdb), however it is possible to do some inspection:
 
-`$ gdb
+```
+$ gdb
 GNU gdb (Debian 7.12-6) 7.12.0.20161007-git
 Copyright (C) 2016 Free Software Foundation, Inc.
 License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
@@ -173,6 +182,7 @@ Program received signal SIGINT, Interrupt.
   3 waiting  runtime.gopark
   4 waiting  runtime.gopark
   5 waiting  runtime.gopark
-(gdb) `
+(gdb) 
+```
 
 caveat emptor

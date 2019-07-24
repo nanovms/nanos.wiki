@@ -1,5 +1,7 @@
 debugging methods:
 
+https://github.com/nanovms/nanos/wiki/using-the-qemu-remote-gdb-interface
+
 printfs 32, 64, and process environments support rprintf, which doesn't attempt to hew very closely to the standard printf, but does support % formats and varargs, and allows modules to register their own single character formatters. '%v' is interesting in that its supposed to print any value which is dynamically tagged (i.e. tuples and their associated types). '%p' prints a pointer of the native type.
 
 fault reports. if you get past initializing the interrupt system, a fault should dump the current register file and the tail of the stack

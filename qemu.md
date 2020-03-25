@@ -10,3 +10,6 @@ __qemu 3.x__
 
 __qemu 2.11.1__ (stock ubuntu bionic and below)
 * performance sucks
+
+__< qemu 2.9__
+* you might get an error "pcie-root-port' is not a valid device model name" - please upgrade 2.9 or later

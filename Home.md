@@ -2,6 +2,8 @@ trying to stash some helpful hints here
 
 [[qemu]]
 
+[[Community]]
+
 [[Platform-Support]]
 
 [[using the qemu remote gdb interface]]

@@ -39,3 +39,16 @@ set breakpoints and watch points directly. x86_64/breakpoint.c can be called dir
     qemu has alot of internal strata, so expect to spend a while tracking
     down the control flow, but introspecting the 'hardware' can be super
     helpful.
+
+
+Common Debugging Problems/Solutions:
+
+Q: If when running with '-d' and you don't see any output and you don't ever get to the debug message of "Read program complete:" then:
+
+A: Try bumping up your memory in config.json:
+
+```
+  "RunConfig": {
+    "Memory": "4G"
+  },
+```

@@ -19,6 +19,9 @@ qemu: 2.5
 
 [https://github.com/deferpanic/uniboot/wiki/qemu-build-patch-instructions](build instructions for qemu 2.5 on arch)
 
+From @francescolavra, regarding the inclusion of 64-bit code in boot/service32.s:
+> For the record, this requires the assembler to support 64-bit code with elf32 output format, which is not the case with NASM version 2.11.08 and older. If you get "error: elf32 output format does not support 64-bit code", update NASM to a newer version (2.13.02 has been verified to work).
+
 *Build Envs Known Not to Work Yet:*
 
 

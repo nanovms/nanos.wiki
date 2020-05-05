@@ -4,7 +4,7 @@
 
 **nanos version:** 0.1.25
 
-**date:** 05/04/20
+**date:** 04/24/20
 
 **tested by:** ian eyberg
 

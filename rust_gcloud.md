@@ -1,8 +1,12 @@
-language: rust
-article: https://hackernoon.com/faster-than-linux-ii2e3ybp
-nanos version: 0.1.25
-date: 05/04/20
-tested by: ian eyberg
+**language:** rust
+
+**article:** https://hackernoon.com/faster-than-linux-ii2e3ybp
+
+**nanos version:** 0.1.25
+
+**date:** 05/04/20
+
+**tested by:** ian eyberg
 
 ```
 eyberg@dtest:~$ ab -c 10 -n 1000 http://10.240.0.8:8080/                                                                                                                                            [53/188]

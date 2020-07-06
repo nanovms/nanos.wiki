@@ -7,6 +7,24 @@
 * disk:
 * networking:
 
+###Xen:
+*
+*
+
 ###KVM:
 * disk:
 * networking:
+
+###ESX 7.X
+*
+*
+
+###Azure:
+*
+*
+
+###Hyper-V:
+*
+*
+
+https://github.com/nanovms/nanos/wiki/Drivers

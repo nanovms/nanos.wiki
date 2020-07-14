@@ -15,7 +15,7 @@
 * disk:
 * networking:
 
-###ESX 7.X
+###ESX {6.7,7.X}
 *
 *
 

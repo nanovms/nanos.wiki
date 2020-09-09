@@ -6,6 +6,8 @@ trying to stash some helpful hints here
 
 [[Platform-Support]]
 
+[[hardware-compatibility]]
+
 [[using the qemu remote gdb interface]]
 
 [[debugging]]

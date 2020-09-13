@@ -2,7 +2,11 @@ qemu qemu qemu
 
 We've found a variety of issues with different version of qemu and our best advice is to use the very latest bleeding edge of qemu if possible. That means 4.2.0.
 
-This page will serve as a way to keep track of known issues with prior versions of qemu.
+This page will serve as a way to keep track of known issues with qemu.
+
+__All qemu versions__
+
+* The host port forwarding feature is not highly reliable, you may experience packet drops if there is sustained incoming network traffic to be forwarded to the guest (e.g. when running web server performance tests with a high number of concurrent requests)
 
 __qemu 3.x__
 

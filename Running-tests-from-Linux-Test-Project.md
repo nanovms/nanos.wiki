@@ -39,7 +39,7 @@ Legend
 
 Testcase | Status | Failure reason / comments
 ---------|--------|---------
-futex_wait01 | TBROK | ```fork(): ENOSYS (38)```##  - Uses fork - revise test to use pthreads
+futex_wait01 | TBROK | ```fork(): ENOSYS (38)``` - Uses fork - revise test to use pthreads
 futex_wait02 | TBROK | "
 futex_wait03 | TBROK | "
 futex_wait04 | TBROK | "

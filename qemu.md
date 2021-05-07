@@ -15,5 +15,7 @@ __qemu 3.x__
 __qemu 2.11.1__ (stock ubuntu bionic and below)
 * performance sucks
 
+* there is a known issue with node running without KVM on 2.11.1 (ubuntu bionic 18.04) https://github.com/nanovms/ops/issues/1022#issuecomment-834787147
+ 
 __< qemu 2.9__
 * you might get an error "pcie-root-port' is not a valid device model name" - please upgrade 2.9 or later

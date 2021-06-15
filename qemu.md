@@ -19,3 +19,9 @@ __qemu 2.11.1__ (stock ubuntu bionic and below)
  
 __< qemu 2.9__
 * you might get an error "pcie-root-port' is not a valid device model name" - please upgrade 2.9 or later
+
+
+## Known Operating System Default Installs
+
+CentOS Linux release 7.5.1804 (Core)
+Qemu version: 2.0.0

@@ -24,4 +24,5 @@ __< qemu 2.9__
 ## Known Operating System Default Installs
 
 CentOS Linux release 7.5.1804 (Core)
+
 Qemu version: 2.0.0

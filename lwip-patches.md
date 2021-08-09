@@ -1,10 +1,10 @@
 We might consider forking LWIP in the future but this page contains the list of patches we've made or will be making in the near future:
 
-dhcpv6 - https://savannah.nongnu.org/patch/?10061
-ip masquerading - 
-run-time ip forwarding toggle - 
-syn cookies -
-UDP buffer size -
-SO_SNDBUF - 
+* dhcpv6 - https://savannah.nongnu.org/patch/?10061
+* ip masquerading - 
+* run-time ip forwarding toggle - 
+* syn cookies -
+* UDP buffer size -
+* SO_SNDBUF - 
 
 what else?

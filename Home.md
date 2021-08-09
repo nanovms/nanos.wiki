@@ -14,6 +14,8 @@ trying to stash some helpful hints here
 
 [[networking setup]]
 
+[[lwip patches]]
+
 [[Build-Envs]]
 
 [[Running-tests-from-Linux-Test-Project]]

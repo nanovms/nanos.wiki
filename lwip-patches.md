@@ -3,7 +3,7 @@ We might consider forking LWIP in the future but this page contains the list of 
 * dhcpv6 - https://savannah.nongnu.org/patch/?10061
 * ip masquerading - 
 * run-time ip forwarding toggle - 
-* syn cookies -
+* syn cookies - https://github.com/nanovms/lwip/pull/2
 * UDP buffer size -
 * SO_SNDBUF - 
 

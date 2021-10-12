@@ -10,3 +10,5 @@ We might consider forking LWIP in the future but this page contains the list of 
 what else?
 
 local repo: https://github.com/nanovms/lwip
+
+Currently all NanoVMs patches are being merged into the STABLE-2_1_x branch.

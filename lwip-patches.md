@@ -1,6 +1,6 @@
 We might consider forking LWIP in the future but this page contains the list of patches we've made or will be making in the near future:
 
-* dhcpv6 - https://savannah.nongnu.org/patch/?10061
+* dhcpv6 - https://savannah.nongnu.org/patch/?10061 , https://github.com/nanovms/lwip/pull/1
 * ip masquerading - 
 * run-time ip forwarding toggle - 
 * syn cookies - https://github.com/nanovms/lwip/pull/2

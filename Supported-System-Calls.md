@@ -120,6 +120,9 @@ eventfd2
 creat
 chdir
 fchdir
+inotify_init
+inotify_add_watch
+inotify_rm_watch
 utime
 utimes
 newfstatat
@@ -287,9 +290,6 @@ request_key
 keyctl
 ioprio_set
 ioprio_get
-inotify_init
-inotify_add_watch
-inotify_rm_watch
 migrate_pages
 mknodat
 fchownat, syscall_ignore);

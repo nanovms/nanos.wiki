@@ -1,8 +1,12 @@
 qemu qemu qemu
 
-We've found a variety of issues with different version of qemu and our best advice is to use the very latest bleeding edge of qemu if possible. That means 4.2.0.
+We've found a variety of issues with different version of qemu and our best advice is to use the very latest bleeding edge of qemu if possible. That means 7.2.
 
 This page will serve as a way to keep track of known issues with qemu.
+
+__qemu 7.2__
+
+Anything less than qemu 7.2 does not have AVX or AVX2 support. That means on arm macs some programs will not work unless you upgade to 7.2.
 
 __All qemu versions__
 

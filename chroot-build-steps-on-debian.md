@@ -1,3 +1,5 @@
+## Old steps
+
 ```
 mkdir chroot
 cd chroot/
@@ -28,4 +30,42 @@ sudo mount -t devpts devpts $CHROOT/dev/pts
 sudo chroot $CHROOT /bin/bash --login
 sudo umount $CHROOT/proc
 sudo umount $CHROOT/dev/pts
+```
+
+## Steps for building a ubuntu chroot on riscv64
+
+Install opensbi binaries:
+
+```
+sudo apt install opensbi
+```
+
+Download this Ubuntu 22.04.1 image and make a qcow2 image from it:
+
+```
+mkdir rv-qemu
+cd rv-qemu
+wget https://cdimage.ubuntu.com/releases/22.04/release/ubuntu-22.04.1-preinstalled-server-riscv64+unmatched.img.xz
+unxz ubuntu-22.04.1-preinstalled-server-riscv64+unmatched.img.xz.xz
+qemu-img convert -f raw ubuntu-22.04.1-preinstalled-server-riscv64+unmatched.img.xz -O qcow2 jammy-unmatched.qcow2
+```
+
+You'll need a recent u-boot image to boot it. Extract one from this debian package:
+
+```
+wget http://ftp.us.debian.org/debian/pool/main/u/u-boot/u-boot-omap_2023.01+dfsg-2_armhf.deb
+ar -x u-boot-omap_2023.01+dfsg-2_armhf.deb
+tar xvf data.tar.xz
+```
+
+Start qemu:
+
+```
+qemu-system-riscv64 -nographic -machine virt -m 2G -cpu rv64 \
+ -bios /usr/lib/riscv64-linux-gnu/opensbi/generic/fw_jump.elf \
+ -kernel usr/lib/u-boot/qemu-riscv64_smode/uboot.elf \
+ -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-device,rng=rng0 \
+ -append "console=ttyS0 rw root=/dev/vda1" \
+ -device virtio-blk-device,drive=hd0 -drive file=jammy-unmatched.qcow2,if=none,id=hd0 \
+ -device virtio-net-device,netdev=usernet -netdev user,id=usernet,hostfwd=tcp::22222-:22
 ```

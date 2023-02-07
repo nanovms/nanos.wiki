@@ -69,3 +69,43 @@ qemu-system-riscv64 -nographic -machine virt -m 2G -cpu rv64 \
  -device virtio-blk-device,drive=hd0 -drive file=jammy-unmatched.qcow2,if=none,id=hd0 \
  -device virtio-net-device,netdev=usernet -netdev user,id=usernet,hostfwd=tcp::22222-:22
 ```
+
+```
+mkdir chroot
+cd chroot/
+mkdir jammy00
+export CHROOT=/home/ubuntu/chroot/jammy00
+sudo apt update
+sudo apt-get install debootstrap
+sudo debootstrap --arch riscv64 jammy $CHROOT https://mirrors.ocf.berkeley.edu/ubuntu-ports/
+sudo mount -t proc proc $CHROOT/proc
+sudo mount -t devpts devpts $CHROOT/dev/pts
+sudo chroot $CHROOT /bin/bash --login
+```
+
+Once inside the chroot shell, do some setup:
+
+```
+echo 'PS1="CHROOT-stretch:\w# "' >> ~/.bashrc
+apt-get install locales
+dpkg-reconfigure locales
+apt-get install vim ssh gcc
+apt-get install ca-certificates
+apt-get clean
+```
+
+Exit the shell, undo the mountpoints and tar up the chroot:
+
+```
+<Ctrl-D>
+sudo umount $CHROOT/proc
+sudo umount $CHROOT/dev/pts
+cd jammy00
+sudo tar cvfz ../riscv64-target-root.tar.gz .
+```
+
+Retrieve the image via scp over qemu usernet:
+
+```
+scp -P 22222 ubuntu@localhost:/home/ubuntu/chroot/riscv64\* .
+```

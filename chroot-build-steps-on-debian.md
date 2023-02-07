@@ -32,7 +32,21 @@ sudo umount $CHROOT/proc
 sudo umount $CHROOT/dev/pts
 ```
 
-## Steps for building a ubuntu chroot on riscv64
+## Steps for building a ubuntu chroot for arm64
+
+```
+[wip]
+
+sudo apt install qemu-efi
+
+dd if=/dev/zero of=flash1.img bs=1M count=64
+dd if=/dev/zero of=flash0.img bs=1M count=64
+dd if=/usr/share/qemu-efi-aarch64/QEMU_EFI.fd of=flash0.img conv=notrunc
+
+cp /usr/share/AAVMF/AAVMF_CODE.fd flash1.img
+```
+
+## Steps for building a ubuntu chroot for riscv64
 
 Install opensbi binaries:
 
